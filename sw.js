@@ -1,7 +1,7 @@
 /* Blütenraster – Service Worker
  * Netzwerk zuerst, bei fehlender Verbindung aus dem Cache.
  * So kommen Updates sofort an und die App läuft trotzdem offline. */
-const CACHE = 'bluetenraster-v4';
+const CACHE = 'bluetenraster-v7';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './bg-left.webp', './bg-right.webp'];
 
 self.addEventListener('install', (event) => {
