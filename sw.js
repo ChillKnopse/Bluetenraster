@@ -1,7 +1,7 @@
 /* Blütenraster – Service Worker
  * Netzwerk zuerst, bei fehlender Verbindung aus dem Cache.
  * So kommen Updates sofort an und die App läuft trotzdem offline. */
-const CACHE = 'bluetenraster-v24';
+const CACHE = 'bluetenraster-v25';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-v5-192.png', './icon-v5-512.png', './bg-left.webp', './bg-right.webp', './bg-photo-dark.webp', './bg-photo-light.webp',
   ...["alien.webp", "aurora.webp", "banana.webp", "bear.webp", "blueberry.webp", "brain.webp", "cbd.webp", "cheese.webp", "cookie.webp", "cupcake.webp", "diesel.webp", "donut.webp", "frost.webp", "gorilla.webp", "gummy.webp", "honey.webp", "icecream.webp", "kush.webp", "lavender.webp", "lemonskunk.webp", "mango.webp", "mimosa.webp", "mint.webp", "orange.webp", "pine.webp", "pineapple.webp", "purple.webp", "rocket.webp", "skunk.webp", "strawberry.webp", "watermelon.webp", "widow.webp"].map((k) => `./icons/${k}`)];
 
@@ -26,7 +26,7 @@ self.addEventListener('fetch', (event) => {
         caches.open(CACHE).then((c) => c.put(event.request, copy));
         return res;
       })
-      .catch(() => caches.match(event.request))
+      .catch(() => caches.match(event.request, { ignoreSearch:event.request.mode === 'navigate' }))
   );
 });
 
